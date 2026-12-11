@@ -19,6 +19,9 @@ Include this brief with the Step 05 review draft only when the user consented to
 
 - If the chosen model is unavailable or requires new billing/quota/private asset permission, pause and let the user choose (leave blank slot / switch model / supply own image) — **never silently switch platforms**.
 - Never replace real product screenshots or test data with generated visuals.
+- **Series Anchor Chain & Prompt Persistence**:
+  1. Before invoking any image backend, save each card's final prompt to its own file in the task workspace (e.g., `prompts/01-cover.md`, `prompts/02-body.md`) for reproducibility and targeted retries.
+  2. For multi-page series, follow the **Image-1 anchor chain**: generate Card 1 first to lock palette, lighting, and texture, then pass Card 1 as a style reference when generating Cards 2–N; retry only failed or rejected pages without regenerating approved ones.
 
 ## Personal Style Card Template
 

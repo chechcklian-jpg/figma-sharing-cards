@@ -22,7 +22,8 @@ else (no local Figma MCP or user chose direct output):
   - `08–09`: [build-figma-editorial-templates.js](../assets/build-figma-editorial-templates.js)
   - `10`: [build-figma-material-template.js](../assets/build-figma-material-template.js)
   - `05–07` & custom layouts: build with `use_figma` following [Template Index (EN)](templates.en.md), or duplicate from the Figma Community library.
-- **Text Wrapping**: every heading, lead, and body text node must set an explicit width and `textAutoResize = "HEIGHT"` before assigning long copy — never leave default `WIDTH_AND_HEIGHT` single-line overflow.
+- **Text Wrapping & Mobile Readability Floors (1080×1440)**: every heading, lead, and body text node must set an explicit width and `textAutoResize = "HEIGHT"` before assigning long copy — never leave default `WIDTH_AND_HEIGHT` single-line overflow. Enforce mobile floors: **cover headline ≥ 96px (max 2 lines)**, **body copy ≥ 34–36px**, **captions/badges/page numbers ≥ 24–28px**; shorten or split pages rather than shrinking below the floor.
+- **Screenshot Framing**: wrap UI/product screenshots with 12–16px rounded corners, 1–2px subtle border, soft shadow, and optional minimal browser/device chrome; never stretch or crop out key action context.
 - **Local Images into Figma Slots**: Figma Plugin API cannot read local disk paths directly, and `use_figma` requests are capped at 100 KiB (do not inline large Base64 payloads). Unless the host provides a dedicated image-upload channel, keep clearly named image placeholder layers (e.g., `Hero Slot | Replace Image`) and return their node IDs so the user can drop images in cleanly. Never flatten an entire preview screenshot as a fake editable design.
 
 ## 3. Dynamic Font-Category Matching & Missing-Font Protocol
@@ -64,7 +65,15 @@ When Figma MCP is unavailable or the user selects SVG, emit one standalone `1080
 ```
 
 - Document font dependencies; if the chosen category is missing locally, ask the user before falling back.
-- Render each SVG to PNG with an available renderer (headless browser / `rsvg-convert` / `resvg`) and visually inspect; **XML syntax validity alone is NOT acceptance**.
+- Run the bundled zero-dependency script [render_svg.mjs](../scripts/render_svg.mjs) for static checks, batch PNG rendering, and contact-sheet inspection:
+  ```bash
+  # Static compliance checks only (viewBox, no <script>/external URLs, min font-size floor)
+  node scripts/render_svg.mjs ./cards-svg --check-only
+
+  # Batch-export PNGs and compose preview-sheet.png (auto-detects resvg / rsvg-convert / Chrome)
+  node scripts/render_svg.mjs ./cards-svg --out ./cards-png --sheet
+  ```
+- Inspect rendered PNGs or `preview-sheet.png` visually; **XML syntax validity alone is NOT acceptance**.
 - Note to the user: SVGs can be dragged into Figma manually, but native Auto Layout behavior is not guaranteed.
 
 ## 5. Pre-Delivery Checklist

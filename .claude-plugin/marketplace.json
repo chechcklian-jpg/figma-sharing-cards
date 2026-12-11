@@ -1,0 +1,22 @@
+{
+  "name": "figma-sharing-cards",
+  "owner": {
+    "name": "@泽泽叽叽叽",
+    "url": "https://github.com/chechcklian-jpg/figma-sharing-cards"
+  },
+  "metadata": {
+    "description": "Reusable, editable Xiaohongshu (RedNote) 3:4 sharing cards Skill for Figma MCP and standalone SVG (Chinese & English)",
+    "version": "1.2.0"
+  },
+  "plugins": [
+    {
+      "name": "figma-sharing-cards",
+      "description": "Create reusable, editable Xiaohongshu (RedNote) 3:4 sharing cards and post copy in Figma MCP or SVG (Chinese & English)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/figma-sharing-cards"
+      ]
+    }
+  ]
+}

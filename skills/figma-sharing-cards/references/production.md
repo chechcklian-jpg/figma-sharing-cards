@@ -22,7 +22,8 @@ else (无 Figma MCP 或用户选择直接出图):
   - `08–09`：[build-figma-editorial-templates.js](../assets/build-figma-editorial-templates.js)
   - `10`：[build-figma-material-template.js](../assets/build-figma-material-template.js)
   - `05–07` 与新设计模板：按 [模板索引](templates.md) 结构用 `use_figma` 搭建，或请用户从 Figma 社区模板库复制到草稿后提供节点。
-- **文字防溢出**：所有标题、导语、正文文本框在创建或改字前必须固定栏宽并开启 `textAutoResize = "HEIGHT"`，严禁以默认 `WIDTH_AND_HEIGHT` 单行塞入长文案。
+- **文字防溢出与字号底线（1080×1440）**：所有标题、导语、正文文本框在创建或改字前必须固定栏宽并开启 `textAutoResize = "HEIGHT"`，严禁以默认 `WIDTH_AND_HEIGHT` 单行塞入长文案。手机端阅读字号底线：**封面主标题 ≥ 96px（两行内读完）**、**内页正文 ≥ 34–36px**、**图注/标签/页码 ≥ 24–28px**；放不下时优先精简或拆页，不突破底线硬缩。
+- **截图美化处理**：教程或工具截图统一加 12–16px 圆角、1–2px 极轻描边、柔和投影，按需配极简浏览器/手机窗口顶栏与适度留白；禁止硬拉伸或裁掉关键操作上下文。
 - **本地图片填入图位说明**：Figma Plugin API 无法直接读取本地磁盘路径，且 `use_figma` 单次请求有 100 KiB 体积上限（禁止内联大图 Base64）。若宿主不支持受控图片上传通道，脚本应保留清晰命名的独立图片占位图层（如 `主图位｜待替换`、`局部图位 01`）并返回节点 ID，同时提示用户在 Figma 中一键拖入对应图片替换，绝不把整张参考图当成不可编辑背景冒充设计稿。
 
 ## 3. 字体大类匹配与缺字询问协议（核心规则）
@@ -64,7 +65,15 @@ else (无 Figma MCP 或用户选择直接出图):
 ```
 
 - 说明系统字体依赖；若本地缺少目标字体大类，同样先向用户说明并确认替代方案。
-- 用可用渲染器（如 headless 浏览器 / `rsvg-convert` / `resvg`）渲染出 PNG 并视觉检查；**仅通过 XML 语法检查不算验收**。
+- 使用内置零依赖脚本 [render_svg.mjs](../scripts/render_svg.mjs) 完成静态合规检查、批量 PNG 渲染与多页总览拼图验收：
+  ```bash
+  # 仅做静态红线检查（viewBox、禁 <script>/外链、字号底线）
+  node scripts/render_svg.mjs ./cards-svg --check-only
+
+  # 批量导出 PNG 并拼一张 preview-sheet.png 总览墙（自动探测 resvg / rsvg-convert / Chrome）
+  node scripts/render_svg.mjs ./cards-svg --out ./cards-png --sheet
+  ```
+- 必须打开导出的 PNG 或 `preview-sheet.png` 做视觉检查；**仅通过 XML 语法检查不算验收**。
 - 提醒用户：SVG 可手动拖入 Figma，但不保证导入后自动变成 Figma 原生 Auto Layout 组件。
 
 ## 5. 交付前验收清单

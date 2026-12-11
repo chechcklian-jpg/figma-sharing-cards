@@ -38,6 +38,10 @@ Output directly in this structure (or use the compact format below for simple si
 1. **Exact On-Card Copy**: Include only the exact strings that will appear on the card (no meta commentary mixed in). Preserve user-locked sentences verbatim and tag them `[LOCKED]`.
 2. **Evidence Integrity**: Name the visual focal point and state source, crop, generation need, and readiness. Never substitute AI illustrations for real screenshots or measured data; never treat `Pending` evidence as ready.
 3. **No Filler Pages**: Let the material dictate page count; aim for a cover headline readable within 2 lines.
+4. **Xiaohongshu / RedNote Platform Compliance Guardrails**:
+   - Keep external URLs, QR codes, WeChat IDs, phone numbers, and emails out of card graphics (use "comment below" or "search keyword X" instead).
+   - Avoid absolute superlatives ("best", "No.1", "only", "top-tier") in headlines and captions (ordinals like "Step 1" are fine; suggest concrete wording when source copy contains absolutes).
+   - When AI-generated illustrative imagery is used, remind the user to enable the platform's AI-content disclosure when publishing.
 
 ## Approval & Targeted Revisions
 

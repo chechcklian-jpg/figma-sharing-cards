@@ -3,7 +3,7 @@ name: figma-sharing-cards
 description: 制作可复用、可编辑的小红书（RedNote）3:4 图文分享卡片与笔记配文；Create reusable, editable Xiaohongshu (RedNote) 3:4 sharing cards, carousel graphics, and post copy in Figma or SVG. 当用户需要把选题、文章、教程截图或案例复盘拆成小红书多图笔记、知识卡、轮播图、封面与内页版式并输出到 Figma 或 SVG 时使用；Use whenever users want to turn a topic, article, screenshots, or case study into multi-page 3:4 social sharing cards or cover+body layouts (even without saying "sharing cards"). Checks local Figma MCP & user templates first, requires approval of post copy + page plan before Figma/image generation, and never auto-publishes.
 metadata:
   author: "@泽泽叽叽叽"
-  version: "1.1"
+  version: "1.2"
   languages: "zh, en"
 ---
 
@@ -12,6 +12,8 @@ metadata:
 > **Language Routing / 语言路由**：默认使用中文执行本文件流程并按需读取 `references/*.md`。If the user communicates in English or requests English cards, load the full English workflow in [SKILL.en.md](references/SKILL.en.md) and its companion `references/*.en.md` files instead (all rules and gates are identical).
 
 模板与 Skill 设计：**@泽泽叽叽叽**（参考署名不当成使用者的账号）。一次只问影响当前决定的问题；已明确的答案不再重复询问。
+
+**交互与快捷模式**：宿主提供结构化提问工具（如 `AskUserQuestion` / `ask_question`）时，优先将当前阶段的决策项合并为一次结构化提问；否则输出简洁编号清单。若使用者在当前消息中明确要求快通（如 `--yes` 或“按默认快速推进，只保留 05 步审稿”），可跳过中间非阻塞确认并直接给出拟用方案，但**第 05 步审稿门槛、Figma MCP 授权与付费生图同意绝不静默跳过**（除非当次明确指令跳过）。
 
 ## 00 环境预检与路由（必先执行）
 
@@ -85,7 +87,7 @@ Step B — 阅读结构与视觉风格解耦:
   3. **字体动态匹配**：先查环境可用字体并按第 04 步所选大类匹配；若缺少合适字体，暂停写入，向使用者列出缺失类别与系统现有候选字体，确认接受替代方案后再继续。
   4. 可先出封面与 1 张代表内页验收，视觉无误后再扩页；文字必须定宽自动换行且保持可编辑，图像放独立图层。
 - **走直接出图路线（无 Figma MCP 或用户选择 SVG）**：
-  - 按 [制作与连接](references/production.md#svg-直接出图规范) 生成 `1080×1440` 独立自包含 SVG，并用可用渲染器导出 PNG 检查排版与溢出。
+  - 按 [制作与连接](references/production.md#4-svg-直接出图规范) 生成 `1080×1440` 独立自包含 SVG，并运行 `node scripts/render_svg.mjs <svg_dir> --out <png_dir> --sheet` 完成静态红线检查、PNG 批量导出与总览拼图验收。
 - **交付与红线**：
   - 交付可编辑源（Figma 节点或 SVG）、按页序命名的导出图、配文及待确认素材来源。
   - 文字放不下时优先精简、换行或拆页，不盲目缩字号；未真正导出的图片绝不声称已交付；不自动发布。

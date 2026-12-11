@@ -1,8 +1,6 @@
 # Template Index & Layout Guide (English)
 
-All templates use the `1080 × 1440` (3:4 portrait) Xiaohongshu / RedNote card ratio. **Reading structure determines the match; visual style and color palette can be swapped independently.** No private Figma edit links are bundled; for visual browsing or direct duplication, use the public [Figma Community — Xiaohongshu Card Template Library](https://www.figma.com/community/file/1713085856252272046).
-
-[See four layouts in use](../docs/images/skill-in-action.png) · [See cover and inner-page pairs](../docs/images/template-preview.png)
+All templates use the `1080 × 1440` (3:4 portrait) Xiaohongshu / RedNote card ratio. **Reading structure determines the match; visual style and color palette can be swapped independently.** No private Figma edit links are bundled; for visual browsing or direct duplication, use the public [Figma Community — Xiaohongshu Card Template Library](https://www.figma.com/community/file/1713085856252272046) or the [GitHub Artboard Gallery](https://github.com/chechcklian-jpg/figma-sharing-cards/blob/main/README.en.md#see-the-templates-in-action).
 
 ## 1. Choose Reading Structure Before Visual Skin
 
@@ -48,3 +46,8 @@ A plugin tutorial and a plugin review can share a dark skin while using differen
 | Paper Chair Lab | Pure white margin + large craft-process photo | Material experiments, design cases | Serif / Handwriting accent |
 
 > Note: Sample photos in the Community file are illustrative only — replace with assets the user has rights to use. `@泽泽叽叽叽` is the original template author's credit; do not impersonate it on final user posts.
+
+## 4. Screenshot Framing Guidelines (for 02 / 06 / 07 UI-Heavy Cards)
+
+- Never paste raw, hard-cropped screenshots directly onto the canvas without framing, and never stretch aspect ratios or clip essential UI context.
+- Apply **12–16px corner radius**, **1–2px subtle border**, **soft drop shadow**, and optional minimal browser/device chrome with clean inner padding so real screenshots integrate naturally.

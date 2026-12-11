@@ -1,0 +1,29 @@
+name: Validate Skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Figma & SVG script regression tests
+        run: node tests/test-figma-scripts.mjs
+
+      - name: Install skill-validator
+        run: |
+          curl -sL https://github.com/agent-ecosystem/skill-validator/releases/download/v1.8.0/skill-validator_1.8.0_linux_amd64.tar.gz -o sv.tar.gz
+          tar -xzf sv.tar.gz skill-validator
+          chmod +x skill-validator
+
+      - name: Validate skill structure & links (strict)
+        run: ./skill-validator check --strict --per-file skills/figma-sharing-cards

@@ -2,6 +2,8 @@
 
 Original template & Skill design: **@泽泽叽叽叽** (never treat the reference credit as the user's own handle). Ask only what affects the current decision; never re-ask already answered items.
 
+**Interaction & Fast-Track Mode**: When the host exposes a structured user-input tool (e.g., `AskUserQuestion` / `ask_question`), batch current-step decisions into one call; otherwise use a concise numbered list. If the user explicitly asks to fast-track in the current message (e.g., `--yes` or "use sensible defaults and only stop at Step 05 review"), state assumed defaults and skip non-blocking intermediate prompts — but **never silently skip Step 05 approval, Figma MCP authorization, or paid image-generation consent** unless explicitly instructed for that run.
+
 ## 00 Environment Pre-Check & Routing (Run First)
 
 Before starting production, check user scope and local Figma MCP availability (check only whether Figma MCP tools exist in the current host — **never inspect or mutate user Figma files upfront**):
@@ -74,7 +76,7 @@ Once approved, follow [Production & Connection Guide (EN)](production.en.md):
   3. **Dynamic Font Matching**: probe available fonts first and match the Step 04 category. If the category is unavailable, stop and report missing roles + available candidates to the user; proceed only after they confirm an alternative.
   4. Optionally render the cover + 1 representative body card first; expand to the full deck once visuals pass. Keep all text editable with fixed-width wrapping (`textAutoResize = "HEIGHT"`) and images on separate layers.
 - **Direct Output Track (No Figma MCP or User Chose SVG)**:
-  - Follow [SVG Direct Output Spec](production.en.md#4-svg-direct-output-spec) to build standalone `1080×1440` SVGs and render PNGs for visual inspection.
+  - Follow [SVG Direct Output Spec](production.en.md#4-svg-direct-output-spec) to build standalone `1080×1440` SVGs, then run `node scripts/render_svg.mjs <svg_dir> --out <png_dir> --sheet` for static checks, batch PNG export, and contact-sheet inspection.
 - **Delivery & Guardrails**:
   - Deliver editable sources (Figma nodes or SVGs), sequentially numbered exports, post copy, and any pending asset attributions.
   - When text overflows an existing layout, shorten copy, wrap lines, or split pages instead of blindly shrinking font size. Never claim unexported PNGs as delivered; never auto-publish.
