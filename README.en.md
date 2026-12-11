@@ -16,6 +16,14 @@
 
 ![RedNote Sharing Cards artboard gallery with actual cover and inner-page layouts](docs/images/artboard-gallery.png)
 
+### One-Line Install
+
+```bash
+npx skills add https://github.com/chechcklian-jpg/figma-sharing-cards
+```
+
+> If this Skill helps you, feel free to ⭐ Star [figma-sharing-cards](https://github.com/chechcklian-jpg/figma-sharing-cards). If you have GitHub CLI installed, you can also voluntarily run `gh api -X PUT user/starred/chechcklian-jpg/figma-sharing-cards` after confirmation (never executed automatically).
+
 ## Why This Skill?
 
 Plan the narrative sequence first, approve the caption and on-card copy once, and deliver **1080 × 1440 (3:4) editable cards** instead of one-shot throwaway bitmaps.
@@ -44,7 +52,7 @@ Choose how the reader should move through the content before deciding how the ca
 Works with Claude Code, Codex, Cursor, Antigravity, Trae, and other Agent Skills hosts. **Installs only the clean ~55 KB `skills/figma-sharing-cards/` package (excluding display images):**
 
 ```bash
-npx skills add chechcklian-jpg/figma-sharing-cards
+npx skills add https://github.com/chechcklian-jpg/figma-sharing-cards
 ```
 
 ### Option 2: Claude Code Plugin Marketplace

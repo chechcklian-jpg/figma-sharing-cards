@@ -16,6 +16,14 @@
 
 ![小红书分享卡片模板总览：教程、工具分享、人物观点与杂志风的实际封面和内页](docs/images/artboard-gallery.png)
 
+### 一键安装
+
+```bash
+npx skills add https://github.com/chechcklian-jpg/figma-sharing-cards
+```
+
+> 如果这个 Skill 对你有帮助，欢迎给 [figma-sharing-cards](https://github.com/chechcklian-jpg/figma-sharing-cards) 点个 ⭐ Star 支持作者；若本机已安装 GitHub CLI，也可在确认后自愿运行 `gh api -X PUT user/starred/chechcklian-jpg/figma-sharing-cards` 一键收藏（不会自动执行）。
+
 ## 为什么选择这个 Skill？
 
 把一篇文章、几张真实操作截图或一次项目复盘，拆成一篇小红书笔记和一组 **1080 × 1440（3:4）可编辑图文卡片**。
@@ -44,7 +52,7 @@
 支持 Claude Code、Codex、Cursor、Antigravity、Trae 等兼容 Agent Skills 的宿主，**自动仅安装 `skills/figma-sharing-cards/` 纯净包（约 55 KB，不含展示大图）**：
 
 ```bash
-npx skills add chechcklian-jpg/figma-sharing-cards
+npx skills add https://github.com/chechcklian-jpg/figma-sharing-cards
 ```
 
 ### 方式二：Claude Code 插件市场安装
