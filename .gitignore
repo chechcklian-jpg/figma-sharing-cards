@@ -1,0 +1,6 @@
+.DS_Store
+.env
+.env.*
+.github_token
+*.pem
+*.key
